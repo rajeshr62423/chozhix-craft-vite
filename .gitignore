@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+firebase-debug.log
+tests/artifacts
+tests/__pycache__
+__pycache__

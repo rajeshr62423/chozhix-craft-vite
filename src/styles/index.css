@@ -1,0 +1,324 @@
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--cc-font-sans);
+  }
+
+  body {
+    font-family: var(--cc-font-sans);
+    font-weight: var(--cc-weight-medium);
+    background-color: var(--cc-bg-alt);
+    color: var(--cc-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  * {
+    border-color: var(--cc-border-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cc-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Primary button — #090909 background, #FFFFFF text, Quicksand 600 */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#090909] px-4 py-2 text-[13px] font-semibold text-[#FFFFFF] transition-colors duration-[180ms] hover:bg-[#1f1f1f] active:bg-[#000000] disabled:cursor-not-allowed disabled:bg-[#F5F6F7] disabled:text-[#BCBCBC];
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#090909] px-4 py-2 text-[13px] font-semibold text-[#FFFFFF] transition-colors duration-[180ms] hover:bg-[#1f1f1f] active:bg-[#000000] disabled:cursor-not-allowed disabled:bg-[#F5F6F7] disabled:text-[#BCBCBC];
+  }
+
+  /* Secondary button — #FFFFFF background, #090909 text, neutral hairline border */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2 text-[13px] font-semibold text-[#090909] transition-colors duration-[180ms] hover:border-[#C5C5C5] hover:bg-[#F4F4F7] active:bg-[#F0F0F2] disabled:cursor-not-allowed disabled:bg-[#F5F6F7] disabled:text-[#BCBCBC];
+  }
+
+  /* Destructive semantic button (restrained, flat) */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#991b1b] px-3.5 py-2 text-[13px] font-semibold text-[#FFFFFF] transition-colors duration-[180ms] hover:bg-[#7f1d1d] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Tertiary / ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-[8px] bg-transparent px-2.5 py-1.5 text-[13px] font-semibold text-[#888888] transition-colors duration-[180ms] hover:bg-[#F4F4F7] hover:text-[#090909] disabled:cursor-not-allowed disabled:text-[#BCBCBC];
+  }
+
+  /* Icon-only button */
+  .btn-icon {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-[#888888] transition-colors duration-[180ms] hover:bg-[#F4F4F7] hover:text-[#090909] disabled:cursor-not-allowed disabled:text-[#BCBCBC];
+  }
+
+  /* Standard card / panel surface */
+  .panel {
+    @apply rounded-[10px] border border-[#E5E5E5] bg-[#FDFDFD];
+  }
+
+  /* Unified Form Input geometry */
+  .input-base {
+    @apply w-full rounded-[8px] border border-[#E5E5E5] bg-[#FFFFFF] px-3 py-2 text-[13px] font-medium text-[#090909] placeholder:font-normal placeholder:text-[#BCBCBC] transition-colors duration-[180ms] focus:border-[#090909] focus:outline-none focus:ring-1 focus:ring-[#090909] disabled:cursor-not-allowed disabled:bg-[#F5F6F7] disabled:text-[#888888];
+  }
+
+  .input-error {
+    @apply border-[#991b1b] focus:border-[#991b1b] focus:ring-[#991b1b];
+  }
+
+  /* Native <select> refinement to match custom Select menu across toolbars/filters */
+  select.input-base {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 14px 14px;
+    cursor: pointer;
+  }
+
+  select.input-base:hover:not(:disabled) {
+    border-color: var(--cc-border-mid);
+    background-color: var(--cc-bg-card);
+  }
+
+  select.input-base:disabled {
+    cursor: not-allowed;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23bcbcbc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  select.input-base option {
+    font-family: var(--cc-font-sans);
+    font-weight: 500;
+    color: var(--cc-ink);
+    background-color: var(--cc-white);
+  }
+
+  .label-base {
+    @apply mb-1.5 block text-[12px] font-semibold text-[#090909];
+  }
+
+  /* Heading typography helpers */
+  .heading-page {
+    @apply text-[22px] font-bold tracking-[-0.02em] text-[#090909] sm:text-[24px];
+  }
+
+  .heading-section {
+    @apply text-[15px] font-bold tracking-[-0.01em] text-[#090909];
+  }
+
+  .heading-card {
+    @apply text-[14px] font-semibold text-[#090909];
+  }
+}
+
+/* Subtle monochrome splash screen entrance animations */
+@keyframes splashLogoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.splash-logo-enter {
+  animation: splashLogoIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-text-enter {
+  animation: splashFadeUp 460ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-tagline-enter {
+  animation: splashFadeUp 460ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-progress-bar {
+  animation: splashProgress 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdownEnterUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-enter {
+  animation: dropdownEnter 150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dropdown-enter-up {
+  animation: dropdownEnterUp 150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo-enter,
+  .splash-text-enter,
+  .splash-tagline-enter,
+  .splash-progress-bar,
+  .dropdown-enter,
+  .dropdown-enter-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .splash-progress-bar {
+    width: 100% !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: #c7c7c7;
+  border-radius: 3px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #888888;
+}
+
+/* Resume document page styling (document templates retain their own user-customizable fonts/colors) */
+.resume-sheet {
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #090909;
+  position: relative;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume-prose ul {
+  list-style-type: disc;
+  padding-left: 1.15em;
+  margin-top: 0.25em;
+}
+
+.resume-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.15em;
+  margin-top: 0.25em;
+}
+
+.resume-prose li {
+  margin-bottom: 0.15em;
+}
+
+.resume-prose p + p {
+  margin-top: 0.35em;
+}
+
+.resume-prose a {
+  text-decoration: underline;
+}
+
+/* Accurate multi-page print styles */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-pages-container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .resume-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    width: var(--sheet-print-w, 210mm) !important;
+    height: var(--sheet-print-h, 296.8mm) !important;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .resume-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

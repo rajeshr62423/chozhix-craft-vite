@@ -1,0 +1,77 @@
+/**
+ * Chozhix-Craft Centralized Design System Tokens
+ * Modern Minimalism + Monochromatic Elegance + Quicksand Typography
+ */
+:root {
+  /* Primary dark colours */
+  --cc-black: #000000;
+  --cc-ink-deep: #040404;
+  --cc-ink: #090909;
+  --cc-ink-soft: #0a0a0a;
+
+  /* Grey colours */
+  --cc-text-secondary: #888888;
+  --cc-text-muted: #bcbcbc;
+  --cc-border-strong: #bebebe;
+  --cc-border-mid: #c5c5c5;
+  --cc-border-light: #c6c6c6;
+  --cc-border-alt: #c7c7c7;
+
+  /* Light grey & neutral surfaces */
+  --cc-border-primary: #e5e5e5;
+  --cc-border-secondary: #f0f0f2;
+  --cc-bg-hover: #f4f4f7;
+  --cc-bg-disabled: #f5f6f7;
+  --cc-bg-alt: #f5f6f8;
+
+  /* White & near-white surfaces */
+  --cc-bg-secondary: #fbfbfb;
+  --cc-bg-card: #fdfdfd;
+  --cc-white-warm: #fffffd;
+  --cc-white-soft: #fffffe;
+  --cc-white: #ffffff;
+
+  /* Restrained semantic colours (feedback only, separate from brand palette) */
+  --cc-success: #166534;
+  --cc-success-bg: #f0fdf4;
+  --cc-success-border: #bbf7d0;
+  --cc-warning: #854d0e;
+  --cc-warning-bg: #fefce8;
+  --cc-warning-border: #fef08a;
+  --cc-error: #991b1b;
+  --cc-error-bg: #fef2f2;
+  --cc-error-border: #fecaca;
+
+  /* Typography — Quicksand mandatory primary typeface */
+  --cc-font-sans: "Quicksand", sans-serif;
+  --cc-weight-regular: 400;
+  --cc-weight-medium: 500;
+  --cc-weight-semibold: 600;
+  --cc-weight-bold: 700;
+
+  /* 4px Spacing Scale */
+  --cc-space-1: 4px;
+  --cc-space-2: 8px;
+  --cc-space-3: 12px;
+  --cc-space-4: 16px;
+  --cc-space-5: 20px;
+  --cc-space-6: 24px;
+  --cc-space-8: 32px;
+  --cc-space-10: 40px;
+  --cc-space-12: 48px;
+  --cc-space-16: 64px;
+
+  /* Border Radii */
+  --cc-radius-sm: 6px;
+  --cc-radius-control: 8px;
+  --cc-radius-card: 10px;
+  --cc-radius-container: 12px;
+  --cc-radius-modal: 14px;
+
+  /* Transitions */
+  --cc-transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Component Dimensions */
+  --cc-header-h: 56px;
+  --cc-sidebar-w: 244px;
+}
