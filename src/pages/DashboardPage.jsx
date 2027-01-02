@@ -102,7 +102,9 @@ export function DashboardPage() {
             Chozhix-Craft · Craft Your Career. Shape Your Future.
           </p>
           <h1 className="heading-page mt-1">
-            Welcome back, {(settings.userName || "there").split(" ")[0]}
+            {settings.userName?.trim()
+              ? `Welcome back, ${settings.userName.trim().split(" ")[0]}`
+              : "Welcome back"}
           </h1>
           <p className="mt-1 text-[14px] font-normal text-[#888888]">
             Manage your resumes, switch templates freely, and export paginated PDFs.

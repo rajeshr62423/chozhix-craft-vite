@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { v4 as uuidv4 } from "uuid";
-import { createSampleCoverLetter } from "../../constants/defaultData";
 import { coverLetterService } from "../../services/coverLetterService";
 
 export const fetchCoverLetters = createAsyncThunk("coverLetter/fetchAll", async (_, { rejectWithValue }) => {
@@ -11,16 +10,14 @@ export const fetchCoverLetters = createAsyncThunk("coverLetter/fetchAll", async 
   }
 });
 
-const initialSample = createSampleCoverLetter();
-
 const coverLetterSlice = createSlice({
   name: "coverLetter",
   initialState: {
-    items: [initialSample],
-    activeId: initialSample.id,
+    items: [],
+    activeId: null,
     loading: false,
     error: null,
-    lastSavedAt: initialSample.updatedAt,
+    lastSavedAt: null,
   },
   reducers: {
     setActiveCoverLetter(state, action) {

@@ -1,11 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { v4 as uuidv4 } from "uuid";
-import { createEmptyResume, createSampleResume, createCompactSampleResume } from "../../constants/defaultData";
+import { createEmptyResume, createSampleResume } from "../../constants/defaultData";
 import { getTemplateMeta } from "../../utils/resumeHelpers";
 import { fetchResumes, createResumeAsync, saveResumeAsync, deleteResumeAsync } from "./resumeThunks";
-
-const initialPrimary = createSampleResume();
-const initialCompact = createCompactSampleResume();
 
 const MAX_HISTORY = 25;
 
@@ -37,31 +34,16 @@ function findResumeIndex(state, id) {
 }
 
 const initialState = {
-  resumes: [initialPrimary, initialCompact],
-  activeResumeId: initialPrimary.id,
-  activities: [
-    {
-      id: uuidv4(),
-      action: "Edited resume",
-      resumeTitle: initialPrimary.title,
-      resumeId: initialPrimary.id,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      id: uuidv4(),
-      action: "Created resume",
-      resumeTitle: initialCompact.title,
-      resumeId: initialCompact.id,
-      timestamp: new Date(Date.now() - 86400000 * 2).toISOString(),
-    },
-  ],
+  resumes: [],
+  activeResumeId: null,
+  activities: [],
   history: {
     past: [],
     future: [],
   },
   dirty: false,
   saveStatus: "saved", // 'idle' | 'saving' | 'saved' | 'error'
-  lastSavedAt: new Date().toISOString(),
+  lastSavedAt: null,
   loading: false,
   error: null,
   searchQuery: "",

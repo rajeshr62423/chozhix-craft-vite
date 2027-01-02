@@ -32,7 +32,7 @@ export function CreateResumePage() {
       targetRole: "",
       templateId: preselectedTemplate,
       pageSize: settings.defaultPageSize || "A4",
-      startWithSample: true,
+      startWithSample: false,
     },
     validationSchema: createResumeSchema,
     onSubmit: (values) => {
@@ -81,6 +81,7 @@ export function CreateResumePage() {
             options={[
               { value: "A4", label: "A4 (210 × 297 mm)" },
               { value: "LETTER", label: "US Letter (8.5 × 11 in)" },
+              { value: "LEGAL", label: "US Legal (8.5 × 14 in)" },
             ]}
           />
           <div className="md:col-span-3 pt-1">

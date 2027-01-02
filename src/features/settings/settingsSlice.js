@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  userName: "Aarav Mehta",
-  userEmail: "aarav.mehta@example.com",
+  userName: "",
+  userEmail: "",
   defaultPageSize: "A4",
   defaultTemplateId: "modern-two-column",
   autoSaveEnabled: true,

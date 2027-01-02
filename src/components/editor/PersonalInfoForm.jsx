@@ -102,7 +102,7 @@ export function PersonalInfoForm({ initialValues, onSave }) {
         onChange={form.handleChange}
         onBlur={form.handleBlur}
         error={form.touched.fullName && form.errors.fullName}
-        placeholder="e.g. Aarav Mehta"
+        placeholder="e.g. Full Name"
         required
       />
       <Input

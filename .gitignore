@@ -9,3 +9,7 @@ firebase-debug.log
 tests/artifacts
 tests/__pycache__
 __pycache__
+*-firebase-adminsdk-*.json
+serviceAccount*.json
+test-results
+playwright-report
