@@ -8,6 +8,10 @@ import settingsReducer from "../features/settings/settingsSlice";
 import authReducer from "../features/auth/authSlice";
 import atsReducer from "../features/ats/atsSlice";
 import versionsReducer from "../features/versions/versionsSlice";
+import { purgeLegacySeedData } from "../utils/seedCleanup";
+
+// Run one-time safe cleanup before redux-persist rehydrates cached legacy seed data
+purgeLegacySeedData();
 
 const resumePersistConfig = {
   key: "resucraft_resume",
